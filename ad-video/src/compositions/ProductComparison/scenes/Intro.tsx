@@ -10,7 +10,7 @@ import { FONT } from '../utils/fonts';
 import { LAYOUT, type SceneProps } from '../utils/timing';
 
 /** Final pose of the intro = first pose of SharedFeatures (seamless dissolve). */
-export const TWO_UP = { H: 800, CY: 900, ROT: 6 };
+export const TWO_UP = { H: 760, CY: 862, ROT: 6 };
 
 /**
  * 1 · Hook. Black → bass hit on the first kick → a lavender rim light draws the
@@ -23,12 +23,13 @@ export const Intro: React.FC<SceneProps> = ({ c, t }) => {
   const H = TWO_UP.H;
   const W = H * L.assets.frontAspect;
 
-  const enterL = ramp(f, 0, 44, EASE.out);
-  const enterR = ramp(f, 3, 44, EASE.out);
-  const bloom = ramp(f, 0, 3, EASE.linear) * (1 + 0.6 * (1 - ramp(f, 3, 18, EASE.out)));
+  const enterL = ramp(f, 0, 40, EASE.out);
+  const enterR = ramp(f, 2, 40, EASE.out);
+  // light hits on frame 0 (bass impact), then settles
+  const bloom = 1 + 1.1 * (1 - ramp(f, 0, 20, EASE.out));
   const lap = (d: number) => ramp(f, d, 40, EASE.smooth);
   const lapFade = (d: number) => 1 - ramp(f, 38 + d, 10, EASE.out);
-  const exposure = (d: number) => mix(0.3, 1, ramp(f, 4 + d, 30, EASE.out));
+  const exposure = (d: number) => mix(0.55, 1, ramp(f, d, 26, EASE.out));
   const push = ramp(f, 0, t.seq, EASE.smooth);
 
   const device = (side: 'left' | 'right') => {
@@ -41,14 +42,14 @@ export const Intro: React.FC<SceneProps> = ({ c, t }) => {
       <div
         style={{
           position: 'absolute', left: cx - W / 2, top: TWO_UP.CY - H / 2, width: W, height: H, perspective: 2200,
-          translate: `${(-sign * 360 * (1 - e)).toFixed(1)}px ${(40 * (1 - e)).toFixed(1)}px`,
+          translate: `${(-sign * 170 * (1 - e)).toFixed(1)}px ${(30 * (1 - e)).toFixed(1)}px`,
           scale: String(mix(0.9, 1, e)),
         }}
       >
         <ProductHero
           p={p} height={H} rotY={sign * mix(38, TWO_UP.ROT, e)} rotX={mix(6, 0, e)} lightX={-sign * 0.8}
           exposure={exposure(d)}
-          screen={<ScreenGlow p={p} t={f / 30} intensity={0.35 * ramp(f, 20, 30)} />}
+          screen={<ScreenGlow p={p} t={f / 30} intensity={mix(0.25, 0.75, ramp(f, 6, 30))} />}
           frontOverlay={<RimTrace p={p} width={W} height={H} head={lap(d)} fade={lapFade(d)} side={side} id={`intro-${side}`} />}
         />
       </div>
@@ -56,10 +57,10 @@ export const Intro: React.FC<SceneProps> = ({ c, t }) => {
   };
 
   const word = (start: number, from: number) => {
-    const p = ramp(f, start, 18, EASE.out);
+    const p = ramp(f, start, 9, EASE.out);
     return { opacity: p, translate: `${(from * (1 - p)).toFixed(1)}px 0px`, filter: p > 0.995 ? undefined : `blur(${((1 - p) * 14).toFixed(1)}px)` };
   };
-  const vs = ramp(f, 10, 14, EASE.out);
+  const vs = ramp(f, 3, 10, EASE.out);
   // title leaves before the dissolve into SharedFeatures (no overlapping headlines)
   const titleOut = ramp(f, t.len - 12, 10, EASE.exit);
 
@@ -78,16 +79,16 @@ export const Intro: React.FC<SceneProps> = ({ c, t }) => {
           opacity: 1 - titleOut, filter: titleOut > 0.01 ? `blur(${(titleOut * 12).toFixed(1)}px)` : undefined,
         }}
       >
-        <span style={{ color: L.accent, ...word(2, -70) }}>{c.copy.hookTitle.left}</span>
+        <span style={{ color: L.accent, ...word(0, -50) }}>{c.copy.hookTitle.left}</span>
         <span style={{ color: c.colors.muted, fontSize: 56, fontWeight: 500, letterSpacing: '-0.01em', opacity: vs, scale: String(mix(0.7, 1, vs)) }}>
           {c.copy.hookTitle.versus}
         </span>
-        <span style={{ color: R.accent, ...word(6, 70) }}>{c.copy.hookTitle.right}</span>
+        <span style={{ color: R.accent, ...word(1, 50) }}>{c.copy.hookTitle.right}</span>
       </div>
       <AbsoluteFill style={{ top: 392, height: 80 }}>
         <AnimatedText
           text={c.copy.hookSubtitle} start={Math.round(t.beat(2.5))} out={t.len - 12} outDur={10}
-          style={{ fontSize: 56, fontWeight: 500, letterSpacing: '-0.02em', color: c.colors.text }}
+          style={{ fontSize: 64, fontWeight: 550, letterSpacing: '-0.02em', color: c.colors.text }}
         />
       </AbsoluteFill>
     </AbsoluteFill>

@@ -22,10 +22,12 @@ export const buildCues = (c: ComparisonConfig, tl: Timeline): Cue[] => {
     { at: g(2, DESIGN_SWEEP_AT + 4), src: c.sfx.shimmer, peak: 0.15, volume: 0.32, dur: 60, note: 'Design: metallic light sweep' },
     { at: s[3].cut, src: c.sfx.whooshSoft, peak: 1.8, volume: 0.42, dur: 66, note: 'Push-through into the camera macros' },
     { at: s[4].cut, src: c.sfx.whoosh, peak: 0.45, volume: 0.36, dur: 36, note: 'Light-sweep into Performance' },
-    { at: Math.round(tl.beatF(33)) + 34, src: c.sfx.pulse, peak: 0.25, volume: 0.32, dur: 14, note: 'GPU cells light up' },
+    { at: Math.round(tl.beatF(34.5)), src: c.sfx.pulse, peak: 0.25, volume: 0.32, dur: 14, note: 'Thermal flow starts' },
     { at: s[5].cut, src: c.sfx.whoosh, peak: 0.45, volume: 0.3, dur: 36, note: 'Focus pull into Buyer profile' },
     { at: final.cut, src: c.sfx.hit, peak: 0.42, volume: 0.62, dur: 80, note: 'Closing hero: final impact (low)' },
     { at: final.cut, src: c.sfx.impact, peak: 0.02, volume: 0.42, dur: 50, note: 'Closing hero: final impact (mid)' },
+    { at: Math.round(tl.beatF(52)), src: c.sfx.hit, peak: 0.42, volume: 0.55, dur: 80, note: 'CTA + logo reveal: closing impact (low)' },
+    { at: Math.round(tl.beatF(52)), src: c.sfx.impact, peak: 0.02, volume: 0.38, dur: 50, note: 'CTA + logo reveal: closing impact (mid)' },
     { at: Math.round(tl.beatF(54)) + 4, src: c.sfx.shimmer, peak: 0.15, volume: 0.26, dur: 60, note: 'Price sheen' },
   ];
 };
@@ -40,7 +42,7 @@ export const Soundtrack: React.FC<{ c: ComparisonConfig; tl: Timeline }> = ({ c,
           trimBefore={Math.round(c.music.startSec * fps)}
           volume={(f) =>
             c.music.volume *
-            interpolate(f, [0, 4, durationInFrames - 36, durationInFrames - 1], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+            interpolate(f, [0, 4, durationInFrames - 20, durationInFrames - 1], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
           }
         />
       ) : null}

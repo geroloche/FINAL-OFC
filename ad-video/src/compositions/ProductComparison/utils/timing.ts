@@ -48,6 +48,8 @@ export const LAYOUT = {
   XL: 290,
   XR: 770,
   COL: 330,
+  /** Text column boxes; the right one ends at x = 920 (clear of the Reels/TikTok button column). */
+  COLS: { left: { left: 110, width: 360 }, right: { left: 560, width: 360 } },
 } as const;
 
 export type SceneProps = { c: import('../schema').ComparisonConfig; t: SceneTiming };

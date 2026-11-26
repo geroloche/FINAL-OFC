@@ -21,19 +21,18 @@ export const SharedFeatures: React.FC<SceneProps> = ({ c, t }) => {
   const W = H * L.assets.frontAspect;
   const items = c.copy.shared;
   const step = 1.75;
-  const starts = items.map((_, i) => Math.round(t.beat(7 + i * step)));
+  const starts = items.map((_, i) => Math.round(t.beat(6.75 + i * step)));
   const straighten = ramp(f, 0, 26, EASE.smooth);
-  const active = starts.reduce((a, s, i) => (f >= s ? i : a), -1);
-
+  
   const value = (i: number) => {
     // the outgoing value is fully gone before the next one starts (no double exposure)
-    const inP = ramp(f, starts[i] + 2, 14, EASE.out);
-    const outP = i < items.length - 1 ? ramp(f, starts[i + 1] - 7, 8, EASE.exit) : 0;
+    const inP = ramp(f, starts[i], 9, EASE.out);
+    const outP = i < items.length - 1 ? ramp(f, starts[i + 1] - 5, 5, EASE.exit) : 0;
     return { inP, outP };
   };
 
   const screen = (p: typeof L) => (
-    <ScreenGlow p={p} t={f / 30} intensity={0.55}>
+    <ScreenGlow p={p} t={f / 30} intensity={0.85}>
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
         {items.map((it, i) => {
           const { inP, outP } = value(i);
@@ -75,42 +74,29 @@ export const SharedFeatures: React.FC<SceneProps> = ({ c, t }) => {
       {device('left')}
       {device('right')}
 
-      <AbsoluteFill style={{ top: 300, height: 90 }}>
-        <AnimatedText text={c.copy.sharedTitle} start={t.enter + 2} style={{ fontSize: 64, fontWeight: 650, letterSpacing: '-0.03em', color: c.colors.text }} />
+      <AbsoluteFill style={{ top: 292, height: 100 }}>
+        <AnimatedText text={c.copy.sharedTitle} start={t.enter + 2} style={{ fontSize: 72, fontWeight: 650, letterSpacing: '-0.03em', color: c.colors.text }} />
       </AbsoluteFill>
 
-      {/* label of the current spec */}
-      <AbsoluteFill style={{ top: 1316, height: 80 }}>
+      {/* the shared specs accumulate as a list: newest line bright, earlier ones step back */}
+      <div style={{ position: 'absolute', top: 1268, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
         {items.map((it, i) => {
-          const { inP, outP } = value(i);
-          if (inP <= 0 || outP >= 1) return null;
+          const inP = ramp(f, starts[i], 12, EASE.out);
+          const older = i < items.length - 1 ? ramp(f, starts[i + 1], 12, EASE.out) : 0;
           return (
             <div
               key={i}
               style={{
-                position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: FONT, fontSize: 56, fontWeight: 600,
-                letterSpacing: '-0.02em', color: c.colors.text, opacity: inP * (1 - outP),
-                translate: `0px ${((1 - inP) * 24 - outP * 24).toFixed(1)}px`,
-                filter: inP * (1 - outP) > 0.995 ? undefined : `blur(${((1 - inP) * 10 + outP * 10).toFixed(1)}px)`,
+                display: 'flex', alignItems: 'center', gap: 16, fontFamily: FONT, fontSize: 42, fontWeight: 600, letterSpacing: '-0.02em',
+                color: c.colors.text, opacity: inP * (1 - 0.45 * older), translate: `0px ${((1 - inP) * 20).toFixed(1)}px`,
+                filter: inP > 0.995 ? undefined : `blur(${((1 - inP) * 10).toFixed(1)}px)`,
               }}
             >
+              <span style={{ width: 12, height: 12, borderRadius: 6, background: `linear-gradient(90deg, ${L.accent}, ${R.accent})` }} />
               {it.label}
             </div>
           );
         })}
-      </AbsoluteFill>
-      {/* progress dots: lavender → orange gradient = "both" */}
-      <div style={{ position: 'absolute', top: 1430, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 16 }}>
-        {items.map((_, i) => (
-          <div
-            key={i}
-            style={{
-              width: i === active ? 44 : 12, height: 12, borderRadius: 6,
-              background: i <= active ? `linear-gradient(90deg, ${L.accent}, ${R.accent})` : 'rgba(255,255,255,0.18)',
-              opacity: mix(0, 1, ramp(f, starts[0] - 6, 12)),
-            }}
-          />
-        ))}
       </div>
     </AbsoluteFill>
   );

@@ -45,6 +45,8 @@ export const FrontView: React.FC<{ p: ProductConfig; height: number; screen?: Re
           }}
         >
           {screen}
+          {/* cover glass: a faint fixed reflection so the front reads as glass, not line art */}
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(128deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 26%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.04) 100%)' }} />
         </div>
       ) : null}
       {p.assets.frontOver ? (

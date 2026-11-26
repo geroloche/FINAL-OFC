@@ -4,7 +4,7 @@ Este proyecto tiene dos composiciones:
 
 | Composición | Qué es | Video |
 |---|---|---|
-| **`ProductComparison`** | Comparativa cinematográfica de 2 productos, 30 s · 1080×1920. Primera config: iPhone 17 vs. iPhone 17 Pro | `out/iphone-17-vs-iphone-17-pro-premium.mp4` |
+| **`ProductComparison`** | Comparativa cinematográfica de 2 productos, 30 s · 1080×1920. Primera config: iPhone 17 vs. iPhone 17 Pro | `out/iphone-17-vs-iphone-17-pro-premium.mp4` (+ `-sin-musica.mp4`) |
 | `ProductAd` | Anuncio de un producto, 15 s. Config: iPhone USD 850 | `out/iphone-850-reels.mp4` |
 
 Plan, técnicas y storyboard de la comparativa: [`PLAN.md`](PLAN.md). Fuentes y licencias: [`CREDITS.md`](CREDITS.md).
@@ -30,6 +30,7 @@ npm run studio               # Studio → composición "ProductComparison" (prop
 npm run qa:comparison        # fotogramas de control + contact sheet en out/qa/cmp/
 npm run preview:comparison   # preview a media resolución (out/comparison-preview.mp4)
 npm run render:comparison    # render final + masterizado → out/iphone-17-vs-iphone-17-pro-premium.mp4
+npm run render:comparison:nobgm  # misma edición solo con SFX (para usar un audio de la plataforma)
 ```
 
 Capturas por escena y contact sheet del render final: `out/comparison-qa/`.
@@ -81,7 +82,20 @@ En `src/compositions/ProductComparison/config.ts`:
 
 ### Auditoría realizada
 
-`tsc` limpio. Studio carga la composición sin errores de consola. Hice stills de las 7 escenas (dos rondas de corrección: impacto del primer segundo, macros, flujo térmico, superposición de cifras y títulos), un preview completo y una tira de fotogramas cada 6 f. Cada corte cae a ≤1 fotograma de un kick del tema. Audio: −14,9 LUFS, true peak −1,4 dBTP. Hubo además una revisión independiente con los checklists de video-shotcraft (ver historial del repo).
+1. `tsc` limpio. Studio carga `ProductComparison` sin errores de consola, con las 7 escenas nombradas en el timeline.
+2. Stills de las 7 escenas en cada ronda (`out/qa/cmp*`), un preview completo y una tira cada 6 f.
+3. Revisión independiente (un agente sin contexto previo, con los checklists `final-review.md` y `aesthetic-rules.md` de video-shotcraft). Lo que encontró y se corrigió:
+   - doble exposición en las transiciones: ahora son cortes en el kick, o movimientos de cámara de 8–12 f;
+   - un callout del Pro que nunca llegaba a leerse: ahora todos los callouts se sostienen más de 1 s;
+   - el 17 se veía inferior: gradación y nitidez de la foto, y vidrio en las lentes de ambos;
+   - primer segundo oscuro;
+   - un cierre que repetía la escena anterior: ahora es un dúo propio con flotación continua y reflejos limpios;
+   - textos por debajo del tamaño mínimo y fuera de la zona segura: ahora todo el texto queda en x ≤ 920;
+   - barras de GPU sin rótulo, que se leían como un benchmark: se quitaron;
+   - redacción "ProMotion hasta 120 Hz";
+   - faltaba la versión sin música.
+4. Sincronización: cada corte cae a ≤1 f de un kick del tema, medido sobre el audio.
+5. Audio masterizado con limitador true-peak (−1 dBTP).
 
 ---
 

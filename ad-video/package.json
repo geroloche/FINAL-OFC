@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "render:comparison": "remotion render ProductComparison out/raw-cmp.mp4 && bash tools/master-audio.sh out/raw-cmp.mp4 out/iphone-17-vs-iphone-17-pro-premium.mp4 && rm out/raw-cmp.mp4",
     "preview:comparison": "remotion render ProductComparison out/comparison-preview.mp4 --scale=0.5",
-    "qa:comparison": "node tools/qa-stills.mjs cmp 10,60,120,160,235,290,380,430,530,585,670,715,790,895 --comp=ProductComparison && python3 tools/contact.py cmp 7"
+    "qa:comparison": "node tools/qa-stills.mjs cmp 10,60,120,160,235,290,380,430,530,585,670,715,790,895 --comp=ProductComparison && python3 tools/contact.py cmp 7",
+    "render:comparison:nobgm": "remotion render ProductComparison out/raw-cmp-nobgm.mp4 --props=props-comparison-nobgm.json && bash tools/master-audio.sh out/raw-cmp-nobgm.mp4 out/iphone-17-vs-iphone-17-pro-premium-sin-musica.mp4 && rm out/raw-cmp-nobgm.mp4"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.6",

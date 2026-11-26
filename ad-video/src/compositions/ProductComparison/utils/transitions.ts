@@ -17,7 +17,7 @@ const PushThrough: React.FC<TransitionPresentationComponentProps<PushProps>> = (
     return React.createElement(AbsoluteFill, {
       style: {
         scale: String(1 + 0.35 * s * p),
-        opacity: interpolate(p, [0, 0.55, 1], [1, 0.6, 0]),
+        opacity: interpolate(p, [0, 0.35, 1], [1, 0.25, 0]),
         filter: `blur(${(14 * s * p).toFixed(2)}px)`,
       },
     }, children);

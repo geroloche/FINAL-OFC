@@ -31,7 +31,7 @@ export const PriceReveal: React.FC<{ p: ProductConfig; start: number; sheenAt: n
       >
         {hasAmount ? (
           <>
-            <span style={{ fontFamily: FONT, fontSize: 34, fontWeight: 500, color: muted }}>{p.price.currency}</span>
+            <span style={{ fontFamily: FONT, fontSize: 40, fontWeight: 600, color: muted }}>{p.price.currency}</span>
             <span
               style={{
                 fontFamily: FONT, fontSize: 96, fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1,
@@ -44,7 +44,7 @@ export const PriceReveal: React.FC<{ p: ProductConfig; start: number; sheenAt: n
         ) : (
           <span
             style={{
-              fontFamily: FONT, fontSize: 50, fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.92,
+              fontFamily: FONT, fontSize: 46, fontWeight: 650, letterSpacing: '-0.02em', lineHeight: 2.08,
               backgroundImage: metal, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
             }}
           >

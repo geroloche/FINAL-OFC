@@ -20,13 +20,16 @@ export const DESIGN_SWEEP_AT = 44;
 export const Design: React.FC<SceneProps> = ({ c, t }) => {
   const f = useCurrentFrame();
   const { left: L, right: R } = c;
-  const spin = ramp(f, 2, 30, EASE.smooth);
+  const spinAt = (fr: number) => ramp(fr, 2, 30, EASE.smooth);
+  const spin = spinAt(f);
+  // directional blur proportional to angular speed: hides the front→back face swap at the edge
+  const spinBlur = Math.min(7, Math.abs(spinAt(f) - spinAt(f - 1)) * 180 * 0.22);
   const orbit = ramp(f, 30, t.seq - 30, EASE.luxe);
   const grow = ramp(f, 0, t.seq, EASE.smooth);
-  const H = mix(TWO_UP.H, 860, grow);
+  const H = mix(TWO_UP.H, 820, grow);
   const W = H * L.assets.frontAspect;
-  const cy = mix(TWO_UP.CY, 860, grow);
-  const pushIn = ramp(f, t.seq - 22, 22, EASE.exit);
+  const cy = mix(TWO_UP.CY, 830, grow);
+  const pushIn = ramp(f, t.seq - 24, 24, EASE.smooth);
   const lightX = mix(-0.8, 0.8, ramp(f, 10, t.seq - 10, EASE.smooth));
 
   const device = (side: 'left' | 'right') => {
@@ -36,18 +39,18 @@ export const Design: React.FC<SceneProps> = ({ c, t }) => {
     const sweep = ramp(f, DESIGN_SWEEP_AT + (side === 'left' ? 0 : 8), 30, EASE.swift);
     const rot = sign * (180 * spin + 16 * orbit);
     return (
-      <div style={{ position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H, perspective: 2200 }}>
-        <ProductHero p={p} height={H} rotY={rot} rotX={mix(0, 4, orbit)} lightX={sign * -0.6 + lightX * 0.4} sweep={sweep} screen={<ScreenGlow p={p} t={f / 30} intensity={0.55} />} />
+      <div style={{ position: 'absolute', left: cx - W / 2, top: cy - H / 2, width: W, height: H, perspective: 2200, filter: spinBlur > 0.3 ? `blur(${spinBlur.toFixed(2)}px)` : undefined }}>
+        <ProductHero p={p} height={H} rotY={rot} rotX={mix(0, 4, orbit)} lightX={sign * -0.6 + lightX * 0.4} sweep={sweep} screen={<ScreenGlow p={p} t={f / 30} intensity={0.85} />} />
       </div>
     );
   };
 
-  const lines = (p: typeof L, cx: number, d: number) => (
-    <div style={{ position: 'absolute', left: cx - LAYOUT.COL / 2, width: LAYOUT.COL, top: 1340, display: 'flex', flexDirection: 'column', gap: 10 }}>
+  const lines = (p: typeof L, col: { left: number; width: number }, d: number) => (
+    <div style={{ position: 'absolute', left: col.left, width: col.width, top: 1290, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {p.design.map((line, i) => (
         <AnimatedText
           key={i} text={line} start={Math.round(t.beat(16 + i * 0.75)) + d} dur={18}
-          style={{ fontSize: i === 0 ? 38 : 34, fontWeight: i === 0 ? 650 : 500, letterSpacing: '-0.02em', color: i === 0 ? p.accent : c.colors.text, lineHeight: 1.12 }}
+          style={{ fontSize: i === 0 ? 42 : 38, fontWeight: i === 0 ? 650 : 500, letterSpacing: '-0.02em', color: i === 0 ? p.accent : c.colors.text, lineHeight: 1.12 }}
         />
       ))}
     </div>
@@ -64,8 +67,8 @@ export const Design: React.FC<SceneProps> = ({ c, t }) => {
         <Eyebrow text={c.copy.designEyebrow} start={t.enter + 4} color={c.colors.muted} />
       </div>
       <AbsoluteFill style={{ opacity: 1 - pushIn }}>
-        {lines(L, LAYOUT.XL, 0)}
-        {lines(R, LAYOUT.XR, 6)}
+        {lines(L, LAYOUT.COLS.left, 0)}
+        {lines(R, LAYOUT.COLS.right, 6)}
       </AbsoluteFill>
     </AbsoluteFill>
   );

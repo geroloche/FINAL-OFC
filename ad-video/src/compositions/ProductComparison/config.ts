@@ -36,7 +36,7 @@ export const iphone17VsPro: ComparisonConfig = {
     cameraTitle: 'iPhone 17',
     cameraFeatures: ['2 cámaras de 48 MP', 'Zoom 2x de calidad óptica', 'Video 4K a 60 fps'],
     zoomReach: 2,
-    chip: { name: 'A19', gpuCores: 5, tagline: 'Potencia para todos los días.', highlights: [] },
+    chip: { name: 'A19', tagline: 'Potencia para todos los días.', highlights: [] },
     buyer: { headline: 'Todo lo que necesitás.', uses: ['Redes sociales', 'Fotografía', 'Uso diario'] },
   },
   right: {
@@ -73,7 +73,6 @@ export const iphone17VsPro: ComparisonConfig = {
     zoomReach: 8,
     chip: {
       name: 'A19 Pro',
-      gpuCores: 6,
       tagline: 'Rendimiento profesional.',
       highlights: ['GPU de 6 núcleos', 'Refrigeración por cámara de vapor', 'Rendimiento sostenido en tareas exigentes'],
     },
@@ -86,11 +85,12 @@ export const iphone17VsPro: ComparisonConfig = {
     hookTitle: { left: '17', versus: 'vs.', right: '17 Pro' },
     hookSubtitle: '¿Cuál es para vos?',
     sharedTitle: 'Más parecidos que nunca.',
+    // value = big figure on BOTH screens; label = full line in the list under the devices
     shared: [
-      { value: '6,3″', label: 'Pantalla OLED' },
-      { value: '120 Hz', label: 'ProMotion' },
-      { value: '18 MP', label: 'Cámara frontal' },
-      { value: '256 GB', label: 'Almacenamiento desde' },
+      { value: '6,3″', label: 'Pantalla OLED de 6,3″' },
+      { value: '120 Hz', label: 'ProMotion hasta 120 Hz' },
+      { value: '18 MP', label: 'Cámara frontal de 18 MP' },
+      { value: '256 GB', label: 'Almacenamiento desde 256 GB' },
     ],
     designEyebrow: 'Diseño',
     camerasEyebrow: 'Cámaras',
@@ -128,7 +128,8 @@ export const iphone17VsPro: ComparisonConfig = {
     bpm: 117.077,
     beatOffsetSec: 0,
     sceneStartBeats: [0, 6, 14, 22, 32, 41, 49],
-    transitionFrames: [12, 12, 14, 14, 14, 12],
+    // 2 f = cut on the kick (devices keep their pose); longer ones are real camera moves
+    transitionFrames: [2, 2, 8, 12, 8, 2],
   },
   sfx: {
     enabled: true,

@@ -47,7 +47,7 @@ export const Eyebrow: React.FC<{ text: string; start: number; color: string; sty
   return (
     <div
       style={{
-        fontFamily: FONT, fontSize: 30, fontWeight: 600, textTransform: 'uppercase', color,
+        fontFamily: FONT, fontSize: 32, fontWeight: 600, textTransform: 'uppercase', color,
         letterSpacing: `${(0.5 - 0.22 * p).toFixed(3)}em`, marginRight: `-${(0.5 - 0.22 * p).toFixed(3)}em`,
         opacity: p, textAlign: 'center', ...style,
       }}

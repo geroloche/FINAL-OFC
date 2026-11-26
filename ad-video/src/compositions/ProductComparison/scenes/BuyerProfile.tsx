@@ -35,13 +35,13 @@ export const BuyerProfile: React.FC<SceneProps> = ({ c, t }) => {
     );
   };
 
-  const column = (p: typeof L, cx: number, b: number) => (
-    <div style={{ position: 'absolute', left: cx - LAYOUT.COL / 2, width: LAYOUT.COL, top: 1110, display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <AnimatedText text={p.buyer.headline} start={Math.round(t.beat(b))} style={{ fontSize: 44, fontWeight: 650, letterSpacing: '-0.025em', lineHeight: 1.1, color: p.accent }} />
+  const column = (p: typeof L, col: { left: number; width: number }, b: number) => (
+    <div style={{ position: 'absolute', left: col.left, width: col.width, top: 1100, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <AnimatedText text={p.buyer.headline} start={Math.round(t.beat(b))} style={{ fontSize: 48, fontWeight: 650, letterSpacing: '-0.025em', lineHeight: 1.08, color: p.accent }} />
       <div style={{ height: 8 }} />
-      <AnimatedText text={c.copy.idealFor} start={Math.round(t.beat(b + 1))} style={{ fontSize: 28, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.colors.muted }} />
+      <AnimatedText text={c.copy.idealFor} start={Math.round(t.beat(b + 1))} style={{ fontSize: 32, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.colors.muted }} />
       {p.buyer.uses.map((u, i) => (
-        <AnimatedText key={i} text={u} start={Math.round(t.beat(b + 1.5 + i * 0.6))} dur={16} style={{ fontSize: 34, fontWeight: 500, letterSpacing: '-0.015em', color: c.colors.text, lineHeight: 1.15 }} />
+        <AnimatedText key={i} text={u} start={Math.round(t.beat(b + 1.5 + i * 0.6))} dur={16} style={{ fontSize: 38, fontWeight: 500, letterSpacing: '-0.015em', color: c.colors.text, lineHeight: 1.12 }} />
       ))}
     </div>
   );
@@ -52,12 +52,12 @@ export const BuyerProfile: React.FC<SceneProps> = ({ c, t }) => {
       {device('left')}
       {device('right')}
       {/* hairline between the two columns */}
-      <div style={{ position: 'absolute', left: (LAYOUT.XL + LAYOUT.XR) / 2, top: 1120, width: 1, height: 300 * ramp(f, Math.round(t.beat(42)), 24, EASE.smooth), background: `linear-gradient(180deg, ${alpha(L.accent, 0.5)}, ${alpha(R.accent, 0.5)})` }} />
+      <div style={{ position: 'absolute', left: (LAYOUT.XL + LAYOUT.XR) / 2, top: 1110, width: 1, height: 340 * ramp(f, Math.round(t.beat(42)), 24, EASE.smooth), background: `linear-gradient(180deg, ${alpha(L.accent, 0.5)}, ${alpha(R.accent, 0.5)})` }} />
       <div style={{ position: 'absolute', top: 292, left: 0, right: 0 }}>
-        <Eyebrow text={c.copy.buyerEyebrow} start={t.enter} color={c.colors.muted} style={{ fontSize: 28 }} />
+        <Eyebrow text={c.copy.buyerEyebrow} start={t.enter} color={c.colors.muted} style={{ fontSize: 32 }} />
       </div>
-      {column(L, LAYOUT.XL, 41.5)}
-      {column(R, LAYOUT.XR, 43)}
+      {column(L, LAYOUT.COLS.left, 41.5)}
+      {column(R, LAYOUT.COLS.right, 43)}
     </AbsoluteFill>
   );
 };

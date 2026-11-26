@@ -52,7 +52,7 @@ export const productSchema = z.object({
   cameraFeatures: z.array(z.string()),
   /** Max optical-quality zoom (drives the reach graphic). */
   zoomReach: z.number(),
-  chip: z.object({ name: z.string(), gpuCores: z.number(), tagline: z.string(), highlights: z.array(z.string()) }),
+  chip: z.object({ name: z.string(), tagline: z.string(), highlights: z.array(z.string()) }),
   buyer: z.object({ headline: z.string(), uses: z.array(z.string()) }),
 });
 
@@ -63,6 +63,7 @@ export const comparisonSchema = z.object({
     hookTitle: z.object({ left: z.string(), versus: z.string(), right: z.string() }),
     hookSubtitle: z.string(),
     sharedTitle: z.string(),
+    /** value: big figure shown on both screens; label: full line in the list. */
     shared: z.array(z.object({ value: z.string(), label: z.string() })).min(1).max(5),
     designEyebrow: z.string(),
     camerasEyebrow: z.string(),

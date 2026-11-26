@@ -14,7 +14,7 @@ export const FeatureCallout: React.FC<{
   const frame = useCurrentFrame();
   const r = ramp(frame, start, 14, EASE.out);
   const line = ramp(frame, start + 4, 14, EASE.smooth);
-  const t = ramp(frame, start + 12, 18, EASE.out);
+  const t = ramp(frame, start + 8, 14, EASE.out);
   const elbowX = label.x + (align === 'left' ? -18 : 18);
   const L1 = Math.hypot(elbowX - anchor.x, label.y - anchor.y);
   return (
