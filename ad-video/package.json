@@ -1,0 +1,30 @@
+{
+  "name": "product-ad-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Parametrizable cinematic product ad (Instagram Reels 1080x1920) built with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render ProductAd out/raw.mp4 && bash tools/master-audio.sh out/raw.mp4 out/video.mp4 && rm out/raw.mp4",
+    "render:nobgm": "remotion render ProductAd out/raw-nobgm.mp4 --props=props-nobgm.json && bash tools/master-audio.sh out/raw-nobgm.mp4 out/video-sin-musica.mp4 && rm out/raw-nobgm.mp4",
+    "qa": "node tools/qa-stills.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.3.0",
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "@remotion/zod-types": "4.0.547",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.547",
+    "three": "^0.180.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/three": "^0.180.0",
+    "typescript": "^5.9.3"
+  }
+}

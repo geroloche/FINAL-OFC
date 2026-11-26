@@ -1,0 +1,35 @@
+# Freesound audio credits
+
+Generated from audio-manifest.json; preserve with the video.
+
+CC BY entries require attribution in the published video's credits/description.
+
+Downloaded files are lossy MP3 previews, not uploader originals.
+
+~~~text
+fs-856174.mp3 — Subterranean Deep Sub-Bass Rumble Drop by brktkrgll
+https://freesound.org/people/brktkrgll/sounds/856174/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
+
+~~~text
+fs-648614.mp3 — Cinematic Woosh SFX-009.wav by AudioPapkin
+https://freesound.org/people/AudioPapkin/sounds/648614/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
+
+~~~text
+fs-701104.mp3 — Whoosh stereo light (transition) by xkeril
+https://freesound.org/people/xkeril/sounds/701104/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
+
+~~~text
+fs-757896.mp3 — Riser Hit sfx 107 by AudioPapkin
+https://freesound.org/people/AudioPapkin/sounds/757896/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~
