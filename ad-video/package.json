@@ -8,13 +8,18 @@
     "render": "remotion render ProductAd out/raw.mp4 && bash tools/master-audio.sh out/raw.mp4 out/video.mp4 && rm out/raw.mp4",
     "render:nobgm": "remotion render ProductAd out/raw-nobgm.mp4 --props=props-nobgm.json && bash tools/master-audio.sh out/raw-nobgm.mp4 out/video-sin-musica.mp4 && rm out/raw-nobgm.mp4",
     "qa": "node tools/qa-stills.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:comparison": "remotion render ProductComparison out/raw-cmp.mp4 && bash tools/master-audio.sh out/raw-cmp.mp4 out/iphone-17-vs-iphone-17-pro-premium.mp4 && rm out/raw-cmp.mp4",
+    "preview:comparison": "remotion render ProductComparison out/comparison-preview.mp4 --scale=0.5",
+    "qa:comparison": "node tools/qa-stills.mjs cmp 10,60,120,160,235,290,380,430,530,585,670,715,790,895 --comp=ProductComparison && python3 tools/contact.py cmp 7"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.6",
     "@react-three/fiber": "^9.3.0",
     "@remotion/cli": "4.0.547",
     "@remotion/fonts": "4.0.547",
     "@remotion/three": "4.0.547",
+    "@remotion/transitions": "^4.0.547",
     "@remotion/zod-types": "4.0.547",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

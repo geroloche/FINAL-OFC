@@ -1,5 +1,5 @@
 // Renders key frames of every scene to out/qa/<tag>/ for visual inspection.
-// Usage: node tools/qa-stills.mjs <tag> [frame,frame,...] [--safe]
+// Usage: node tools/qa-stills.mjs <tag> [frame,frame,...] [--safe] [--comp=ProductComparison]
 import { bundle } from '@remotion/bundler';
 import { renderStill, selectComposition } from '@remotion/renderer';
 import path from 'node:path';
@@ -12,7 +12,8 @@ const out = path.resolve('out/qa', tag);
 fs.mkdirSync(out, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts') });
 const inputProps = safe ? { debugSafeZones: true } : {};
-const comp = await selectComposition({ serveUrl, id: 'ProductAd', inputProps });
+const compId = (process.argv.find((a) => a.startsWith('--comp=')) ?? '--comp=ProductAd').slice(7);
+const comp = await selectComposition({ serveUrl, id: compId, inputProps });
 for (const f of frames) {
   const file = path.join(out, `f${String(f).padStart(3, '0')}.png`);
   await renderStill({ serveUrl, composition: comp, frame: f, output: file, inputProps: { ...comp.defaultProps, ...inputProps } });

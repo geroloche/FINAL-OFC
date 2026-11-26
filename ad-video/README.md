@@ -1,4 +1,91 @@
-# Anuncio cinematográfico de producto (Remotion) · iPhone USD 850
+# Proyecto de anuncios de producto (Remotion)
+
+Este proyecto tiene dos composiciones:
+
+| Composición | Qué es | Video |
+|---|---|---|
+| **`ProductComparison`** | Comparativa cinematográfica de 2 productos, 30 s · 1080×1920. Primera config: iPhone 17 vs. iPhone 17 Pro | `out/iphone-17-vs-iphone-17-pro-premium.mp4` |
+| `ProductAd` | Anuncio de un producto, 15 s. Config: iPhone USD 850 | `out/iphone-850-reels.mp4` |
+
+Plan, técnicas y storyboard de la comparativa: [`PLAN.md`](PLAN.md). Fuentes y licencias: [`CREDITS.md`](CREDITS.md).
+
+---
+
+## ProductComparison · «¿iPhone 17 o 17 Pro?»
+
+### Skills instaladas
+
+```bash
+npx remotion skills add                                    # remotion-dev/skills → .agents/skills (+ symlinks en .claude/skills)
+npx skills@1.7.0 add Vincentwei1021/video-shotcraft --yes  # dirección / recetas / SFX (no se versiona, 57 MB)
+```
+
+Quedan registradas en `skills-lock.json`. Las que se usaron y para qué está en `PLAN.md` §1.
+
+### Comandos
+
+```bash
+npm install
+npm run studio               # Studio → composición "ProductComparison" (props editables por schema)
+npm run qa:comparison        # fotogramas de control + contact sheet en out/qa/cmp/
+npm run preview:comparison   # preview a media resolución (out/comparison-preview.mp4)
+npm run render:comparison    # render final + masterizado → out/iphone-17-vs-iphone-17-pro-premium.mp4
+```
+
+Capturas por escena y contact sheet del render final: `out/comparison-qa/`.
+
+### Estructura
+
+```
+src/compositions/ProductComparison/
+  index.tsx          TransitionSeries de 7 escenas (transiciones centradas en el beat) + audio + acabado
+  config.ts          ← TODO el contenido: productos, precios, textos, colores, música, tiempos
+  schema.ts          zod (valida y expone las props en Studio)
+  scenes/            Intro · SharedFeatures · Design · Cameras · Performance · BuyerProfile · FinalCTA
+  components/        ProductImage (2.5D: frente en capas, dorso, slab con canto real) · ProductModel (GLB/R3F)
+                     CinematicCamera · StudioLighting (luces, rim light, grano) · AnimatedText · FeatureCallout
+                     PriceReveal · LogoReveal · Soundtrack (tabla central de SFX)
+  utils/             animations (Easing/interpolate/spring) · timing (beats → cortes, LAYOUT) · transitions · fonts
+public/products/<id>/   front-under.svg · front-over.svg · back.png · camera.png
+public/models/          GLB opcionales · public/audio/comparison/ · public/branding/ (logo del comercio)
+```
+
+Ningún componente nombra un producto: todo sale de `config.ts`.
+
+### Cambiar datos del comercio
+
+En `src/compositions/ProductComparison/config.ts`:
+
+- `right.price.amount`: precio del 17 Pro. Vacío muestra `fallbackLabel` ("Consultá precio").
+- `left.price`: USD 850.
+- `brand.storeName`, `brand.logo` (por ejemplo `branding/logo.png`, claro sobre transparente) y `brand.whatsapp`.
+
+### Nueva comparativa (17 Pro vs. Pro Max, PS5 vs. PS5 Pro, AirPods vs. AirPods Pro…)
+
+1. Por cada producto, en `public/products/<id>/`:
+   - **Frente**: `front-under` (cuerpo, con la pantalla en negro si tiene) y `front-over` (lo que va encima de la pantalla; vacío si no hay).
+   - **Dorso**: `back.png`, con transparencia.
+   - **Detalle**: `camera.png` (cámaras, gatillos, lo que sea el detalle estrella).
+   - Para dividir un SVG frontal: `python3 tools/asset-prep/comparison/split_front.py frente.svg <id-pantalla> <id-capa-isla> salida`.
+2. Copiá `config.ts` → `config-<nombre>.ts` y completá:
+   - Nombres, colores (`accent`, `glow`, `frame`) y precios.
+   - Rectángulos de pantalla y cuerpo (`assets.screen` / `assets.body`, en fracciones), `lenses` (centros de las lentes en `camera.png`) y `thickness` (espesor/ancho).
+   - Features de cámara, `zoomReach`, chip (`name`, `gpuCores`, `tagline`, `highlights`) y perfiles (`buyer`).
+   - Los textos de `copy`.
+3. Registrala en `src/Root.tsx` como otra `<Composition>` con `defaultProps={tuConfig}`, o renderizá sin tocar código:
+   `npx remotion render ProductComparison out/x.mp4 --props=mi-comparativa.json` (el JSON reemplaza objetos completos).
+4. Música: `python3 tools/beat-analysis.py tema.mp3` y `tools/beat-energy.py` para ubicar los kicks. Después ajustá `timing.bpm`, `music.startSec` (un kick) y `timing.sceneStartBeats`. Los cortes, las transiciones y los SFX se recalculan solos.
+5. `npm run qa:comparison` → revisá el contact sheet → `npm run render:comparison`.
+
+**Modo 3D**: con un GLB fiel y con licencia comercial, poné `assets.model3d: 'models/x.glb'` y las escenas usan el modelo real (React Three Fiber) en lugar del 2.5D. En servidores sin GPU, agregá `--gl=swangle` al render.
+
+### Auditoría realizada
+
+`tsc` limpio. Studio carga la composición sin errores de consola. Hice stills de las 7 escenas (dos rondas de corrección: impacto del primer segundo, macros, flujo térmico, superposición de cifras y títulos), un preview completo y una tira de fotogramas cada 6 f. Cada corte cae a ≤1 fotograma de un kick del tema. Audio: −14,9 LUFS, true peak −1,4 dBTP. Hubo además una revisión independiente con los checklists de video-shotcraft (ver historial del repo).
+
+---
+
+## ProductAd · iPhone USD 850 (15 s)
 
 Reel vertical 1080×1920, 15 s a 30 fps, para Instagram. Las animaciones leen todo de un único
 archivo de configuración, así que el mismo proyecto genera anuncios de celulares, consolas,

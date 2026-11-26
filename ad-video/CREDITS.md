@@ -44,3 +44,36 @@ tabla de SFX anclada a fotogramas) se adaptaron de
   propias del equipo que vendés** (ver README → "Fotos propias"). El código no cambia.
 - Las imágenes muestran un iPhone 16 Pro / Pro Max. Si vendés otro modelo, reemplazalas para
   no mostrar características físicas que tu equipo no tiene.
+
+---
+
+# ProductComparison · iPhone 17 vs. iPhone 17 Pro
+
+## Imágenes (Wikimedia Commons)
+
+| Archivo en el proyecto | Original | Autor | Licencia | Cambios |
+|---|---|---|---|---|
+| `public/products/iphone-17/back.png`, `camera.png` | [Lavender iPhone 17 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Lavender_iPhone_17_(cropped).jpg) | Ahmad Ali Karim (Wikimedia Malaysia) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Recorte con alfa; franja inferior tapada por el soporte de la tienda reconstruida espejando la esquina superior. Script: `tools/asset-prep/comparison/lavender_rear.py` |
+| `public/products/iphone-17/front-under.svg`, `front-over.svg` | [IPhone 17 Vector.svg](https://commons.wikimedia.org/wiki/File:IPhone_17_Vector.svg) | Rafael Fernandez | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Separado en dos capas (cuerpo / Dynamic Island), pantalla en negro. Script: `tools/asset-prep/comparison/split_front.py` |
+| `public/products/iphone-17-pro/back.png`, `camera.png` | [IPhone 17 Pro.png](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro.png) | Eugen Prostakov | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Recorte del módulo de cámaras para la macro |
+| `public/products/iphone-17-pro/front-under.svg`, `front-over.svg` | [IPhone 17 Pro Vector.svg](https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Vector.svg) | Rafael Fernandez | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Separado en dos capas, pantalla en negro |
+
+Texto sugerido para el post:
+
+> Imágenes: "IPhone 17 Vector" y "IPhone 17 Pro Vector" por Rafael Fernandez (CC BY-SA 4.0), "IPhone 17 Pro" por Eugen Prostakov (CC BY 4.0), "Lavender iPhone 17" por Ahmad Ali Karim (CC0), vía Wikimedia Commons, modificadas. Música: "Autofahren" de Mauro Urbina (Mixkit).
+
+Notas:
+- El render del 17 Pro figura en Commons como obra propia del autor ("Own work"). Lleva en letra mínima "Designed by Eugen Prostakov", que en el video no se llega a leer.
+- **Modelos 3D**: no se encontró ningún GLB/GLTF del iPhone 17 / 17 Pro con licencia comercial verificable (los de CGTrader/TurboSquid son de pago o de uso editorial). El proyecto acepta uno en `assets.model3d` (ver README).
+- Lo de CC BY-SA del primer anuncio aplica igual acá: para pauta paga, lo más seguro es usar fotos propias.
+
+## Audio
+
+- **Música**: "Autofahren", Mauro Urbina — [Mixkit Stock Music Free License](https://mixkit.co/license/#musicFree) (uso comercial, sin atribución obligatoria). `https://assets.mixkit.co/music/770/770.mp3`. Tramo 49.318 s → 79.318 s.
+- **SFX** (todos CC0, Freesound): `public/audio/comparison/sfx/FREESOUND-CREDITS.md` + `audio-manifest.json`.
+
+## Especificaciones
+
+Verificadas el 2026-11-26 en [apple.com/iphone-17/specs](https://www.apple.com/iphone-17/specs/) y [support.apple.com/125090](https://support.apple.com/125090) (iPhone 17 Pro, tech specs).
+La página de especificaciones del 17 Pro en apple.com redirige a la línea actual: Apple ya vende el iPhone 18 Pro.
+Los chips de la escena 5 son una **representación conceptual** (así se rotula en pantalla), no fotos del silicio. La cantidad de núcleos de GPU (5 y 6) sale de las specs oficiales.

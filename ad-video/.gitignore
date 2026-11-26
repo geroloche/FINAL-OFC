@@ -2,3 +2,8 @@ node_modules
 out/qa
 out/frames
 .DS_Store
+
+# video-shotcraft skill (57 MB): reinstall with `npx skills@1.7.0 add Vincentwei1021/video-shotcraft` (see skills-lock.json)
+.agents/skills/video-shotcraft
+.claude/skills/video-shotcraft
+out/comparison-preview.mp4
