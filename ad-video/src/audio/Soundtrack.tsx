@@ -25,9 +25,11 @@ type Cue = {
 /** Central SFX table — every cue pinned to a picture event from SHOTS. */
 export const buildCues = (c: AdConfig, s: Shots): Cue[] => [
   { at: s.macro.from, src: c.sfx.whooshSoft, peak: 1.8, volume: 0.42, dur: 70, note: 'S1→S2 push-in into the camera macro' },
-  { at: s.float.from, src: c.sfx.subDrop, peak: 0.5, volume: 0.4, dur: 80, note: 'Drop: studio lights on, device rises' },
+  { at: s.float.from, src: c.sfx.subDrop, peak: 0.35, volume: 0.4, dur: 80, note: 'Drop: studio lights on, device rises (body)' },
+  { at: s.float.from, src: c.sfx.stab, peak: 0.02, volume: 0.5, dur: 60, note: 'Drop: mid-band transient' },
   { at: s.front.from + 11, src: c.sfx.whooshLight, peak: 0.45, volume: 0.55, dur: 40, note: 'Spin passes edge-on to the front view' },
-  { at: s.offer.from + PRICE_LAND, src: c.sfx.hit, peak: 0.42, volume: 0.85, dur: 85, note: 'Price lands' },
+  { at: s.offer.from + PRICE_LAND, src: c.sfx.hit, peak: 0.42, volume: 0.7, dur: 62, note: 'Price lands (low end)' },
+  { at: s.offer.from + PRICE_LAND, src: c.sfx.stab, peak: 0.02, volume: 0.42, dur: 60, note: 'Price lands (mid transient)' },
 ];
 
 export const Soundtrack: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots }) => {
@@ -40,7 +42,7 @@ export const Soundtrack: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots }
           trimBefore={Math.round(c.music.startSec * FPS)}
           volume={(f) =>
             c.music.volume *
-            interpolate(f, [0, 8, DURATION - 24, DURATION - 1], [0, 1, 1, 0], {
+            interpolate(f, [0, 8, DURATION - 45, DURATION - 1], [0, 1, 1, 0], {
               extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
             })
           }

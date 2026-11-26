@@ -25,20 +25,20 @@ export const OfferCard: React.FC<{ c: AdConfig }> = ({ c }) => {
 
   return (
     <AbsoluteFill style={{ fontFamily: INTER, color: c.colors.text }}>
-      <AbsoluteFill style={{ top: 1012, height: 100 }}>
+      <AbsoluteFill style={{ top: 1066, height: 100 }}>
         <BlurWords text={name} start={17} style={{ fontWeight: 600, fontSize: 74, letterSpacing: '-0.03em' }} />
       </AbsoluteFill>
 
       {/* price */}
       <div
         style={{
-          position: 'absolute', left: 0, right: 0, top: 1092, display: 'flex', justifyContent: 'center', alignItems: 'baseline',
+          position: 'absolute', left: 0, right: 0, top: 1138, display: 'flex', justifyContent: 'center', alignItems: 'baseline',
           gap: 22, opacity: p, transform: `translateY(${mix(34, 0, p)}px) scale(${mix(1.06, 1, p)})`,
           filter: p < 0.999 ? `blur(${((1 - p) * 16).toFixed(2)}px)` : undefined,
         }}
       >
         <span style={{ fontWeight: 500, fontSize: 54, letterSpacing: '0.02em', color: c.colors.textMuted }}>{c.product.currency}</span>
-        <span style={{ position: 'relative', fontWeight: 700, fontSize: 184, lineHeight: 1, letterSpacing: '-0.045em' }}>
+        <span style={{ position: 'relative', fontWeight: 700, fontSize: 176, lineHeight: 1, letterSpacing: '-0.045em' }}>
           {/* sheen band and metal share one background-clip:text layer → always clipped to the glyphs */}
           <span
             style={{
@@ -51,25 +51,25 @@ export const OfferCard: React.FC<{ c: AdConfig }> = ({ c }) => {
         </span>
       </div>
       {c.product.priceNote ? (
-        <AbsoluteFill style={{ top: 1286, height: 50 }}>
+        <AbsoluteFill style={{ top: 1318, height: 50 }}>
           <BlurWords text={c.product.priceNote} start={34} gap={2} style={{ fontWeight: 500, fontSize: 32, color: c.colors.textMuted }} />
         </AbsoluteFill>
       ) : null}
 
-      <AbsoluteFill style={{ top: c.product.priceNote ? 1330 : 1296, height: 60 }}>
-        <BlurWords text={c.copy.availability} start={36} gap={3} style={{ fontWeight: 500, fontSize: 42, letterSpacing: '-0.01em', color: c.colors.textMuted }} />
+      <AbsoluteFill style={{ top: c.product.priceNote ? 1360 : 1318, height: 60 }}>
+        <BlurWords text={c.copy.availability} start={36} gap={3} style={{ fontWeight: 500, fontSize: 46, letterSpacing: '-0.01em', color: c.colors.textMuted }} />
       </AbsoluteFill>
 
       {/* CTA pill */}
       <div
         style={{
-          position: 'absolute', left: 0, right: 0, top: c.product.priceNote ? 1398 : 1376, display: 'flex', justifyContent: 'center',
+          position: 'absolute', left: 0, right: 0, top: c.product.priceNote ? 1420 : 1392, display: 'flex', justifyContent: 'center',
           opacity: cta, transform: `translateY(${mix(26, 0, cta)}px)`,
         }}
       >
         <div
           style={{
-            display: 'flex', alignItems: 'center', gap: 22, padding: '18px 40px 18px 26px', borderRadius: 999,
+            display: 'flex', alignItems: 'center', gap: 22, padding: '14px 40px 14px 24px', borderRadius: 999,
             background: c.colors.ctaBackground, color: c.colors.ctaText, boxShadow: '0 18px 50px rgba(0,0,0,0.55)',
           }}
         >
@@ -79,8 +79,8 @@ export const OfferCard: React.FC<{ c: AdConfig }> = ({ c }) => {
             </svg>
           ) : null}
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.12 }}>
-            <span style={{ fontWeight: 600, fontSize: 38, letterSpacing: '-0.01em' }}>{c.copy.cta}</span>
-            <span style={{ fontWeight: 500, fontSize: 34, opacity: 0.62, letterSpacing: '0.01em' }}>{c.brand.whatsappNumber}</span>
+            <span style={{ fontWeight: 600, fontSize: 40, letterSpacing: '-0.01em' }}>{c.copy.cta}</span>
+            <span style={{ fontWeight: 600, fontSize: 38, opacity: 0.7, letterSpacing: '0.01em' }}>{c.brand.whatsappNumber}</span>
           </div>
         </div>
       </div>

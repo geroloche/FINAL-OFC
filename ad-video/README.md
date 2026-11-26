@@ -6,7 +6,7 @@ auriculares, etc. sin tocar código.
 
 **Videos finales**
 
-- `out/iphone-850-reels.mp4`: versión final con música y SFX (−13.3 LUFS, pico −1.4 dBTP).
+- `out/iphone-850-reels.mp4`: versión final con música y SFX (−13.5 LUFS, pico −1.3 dBTP).
 - `out/iphone-850-reels-sin-musica.mp4`: el mismo montaje solo con SFX, por si querés usar un audio de tendencia de Instagram.
 
 ## Estructura
@@ -61,15 +61,15 @@ Requisitos: Node 18+ y ffmpeg (para `master-audio.sh`). La primera vez, Remotion
 
 ## Storyboard implementado
 
-Los cortes caen en los beats de la música (130 BPM). El drop del tema coincide con la escena 3.
+Cada corte cae a ≤0.4 fotogramas de un golpe de bombo de la música (130 BPM, medido sobre el audio). El primer kick del drop coincide con la escena 3.
 
 | # | Tiempo | Imagen | Texto | Sonido |
 |---|---|---|---|---|
-| 1 | 0.00–3.23 s | Negro. Una luz recorre el contorno del equipo una vuelta y deja el filo encendido; el cuerpo emerge de la oscuridad. Dolly-out lento y empuje con desenfoque al final. | No es un celular más. | Intro musical. Whoosh que llega al corte |
-| 2 | 3.23–6.00 s | Macro de las cámaras: push-in, deriva diagonal, rack focus entre flash y lente, reflejo metálico que barre la superficie. Fundido a negro. | Cada detalle importa. | |
-| 3 | 6.00–9.69 s | **Drop**: se encienden las luces, el equipo sube y flota girando −30°→22°. La key light cruza de izquierda a derecha (fría → neutra), con reflejo en piso negro. | Diseño. / Potencia. / Experiencia. (una palabra cada 2 beats) | Sub-drop |
-| 4 | 9.69–11.54 s | El giro se acelera, pasa de canto (espesor metálico) y termina en la vista frontal a casi toda la altura. El texto aparece *en la pantalla del equipo*. | Tu próximo iPhone. | Whoosh al pasar de canto |
-| 5 | 11.54–15.00 s | El equipo se aleja y sube bajo una luz cenital, con el logo del comercio en pantalla. El precio aterriza en el beat, seguido de un único brillo y el CTA. Más de 1.5 s quieto al final. | iPhone · USD 850 · Disponible ahora. · Consultanos por WhatsApp + número | Impacto en el precio, fade-out |
+| 1 | 0.00–3.46 s | Negro. Una luz recorre el contorno del equipo una vuelta y deja el filo encendido; el cuerpo emerge de la oscuridad. Dolly-out lento y empuje con desenfoque al final. | No es un celular más. | Intro musical. Whoosh que llega al corte |
+| 2 | 3.46–6.00 s | Macro de las cámaras: push-in, deriva diagonal, rack focus entre flash y lente, reflejo metálico que barre la superficie. Fundido a negro. | Cada detalle importa. | |
+| 3 | 6.00–9.69 s | **Drop**: el equipo aparece ya iluminado en el golpe, sube y flota girando −16°→12°. Un reflejo especular lo recorre. La key light cruza de izquierda a derecha (fría → neutra), con reflejo en piso negro. | Diseño. / Potencia. / Experiencia. (una palabra cada 2 beats) | Sub-drop + golpe de medios |
+| 4 | 9.69–12.00 s | El giro se acelera con desenfoque de movimiento, pasa de canto (espesor metálico) y termina en la vista frontal a casi toda la altura. El texto aparece *en la pantalla del equipo*. | Tu próximo iPhone. | Whoosh al pasar de canto |
+| 5 | 12.00–15.00 s | El equipo se aleja y sube bajo una luz cenital, con el logo del comercio en pantalla. El precio aterriza en el beat, seguido de un único brillo y el CTA. Más de 1.5 s quieto al final. | iPhone · USD 850 · Disponible ahora. · Consultanos por WhatsApp + número | Impacto en el precio (graves + medios), fade-out de 1.5 s |
 
 Zonas seguras de Reels (`SAFE` en `timeline.ts`): todo el texto queda entre y=250 y y=1520,
 lejos de la columna derecha de botones. Para verlas, activá `debugSafeZones: true` en Studio o
@@ -113,13 +113,19 @@ macro.
 2. `python3 tools/beat-analysis.py tema.mp3` → BPM y fase (`t0`).
 3. `python3 tools/beat-energy.py tema.mp3 <desde> <hasta> <t0> <segundos_por_beat>` → buscá el
    beat donde el kick salta (el drop).
-4. `music.startSec` = tiempo del drop − 6 s (redondeado a un beat), para que el drop caiga en la
-   escena 3.
+4. `music.startSec` = tiempo del **primer kick** del drop − 6 s, para que el drop caiga en la escena 3.
+   Verificá la fase filtrando graves (<150 Hz): `beat_track` puede devolver la grilla desfasada medio beat.
 5. `timing.bpm` y los `sceneNBeat` (beats desde el inicio del anuncio). Con otro BPM, elegí los
    beats más cercanos a 3 s / 6 s / 10 s / 12 s.
 
 Los SFX se recalculan solos desde los cortes (`src/audio/Soundtrack.tsx`). Si cambiás los
 archivos de SFX, medí dónde está el pico de cada uno y actualizá `peak`.
+
+## Control de calidad realizado
+
+- Revisé fotogramas de cada escena en cada iteración (`out/qa/`) y una tira completa del MP4 final.
+- Una revisión independiente (checklists de video-shotcraft) encontró estos problemas, ya corregidos: grilla de beats desfasada medio beat, un fotograma negro en el drop, giro que se leía como "tarjeta", bordes escalonados en el recorte trasero, SFX inaudibles en parlantes de celular, producto chico en el plano final, frase de la escena 4 con menos de 1 s de pausa, y texto auxiliar chico.
+- Audio: −13.5 LUFS integrados, true peak −1.3 dBTP. Cada corte cae a ±0.4 fotogramas del kick.
 
 ## Fotos propias (recomendado para pauta)
 

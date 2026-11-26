@@ -199,7 +199,9 @@ export const DeviceSlab: React.FC<{
   const faceLight = 0.62 + 0.38 * Math.max(0, Math.cos(normal + lightX * 0.9));
   // Directional falloff across the visible face (light side → shadow side).
   const fall = Math.max(-1, Math.min(1, lightX - Math.sin(normal) * 0.8));
-  const falloff = `linear-gradient(90deg, rgba(0,0,0,${(0.42 * Math.max(0, fall)).toFixed(3)}) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,${(0.42 * Math.max(0, -fall)).toFixed(3)}) 100%)`;
+  const specPos = 50 + 55 * (lightX - Math.sin(normal));
+  const specular = `linear-gradient(100deg, rgba(255,255,255,0) ${specPos - 30}%, rgba(255,255,255,0.16) ${specPos}%, rgba(255,255,255,0) ${specPos + 30}%)`;
+  const falloff = `${specular}, linear-gradient(90deg, rgba(0,0,0,${(0.42 * Math.max(0, fall)).toFixed(3)}) 0%, rgba(0,0,0,0) 55%, rgba(0,0,0,${(0.42 * Math.max(0, -fall)).toFixed(3)}) 100%)`;
   return (
     <div style={{ width: w, height, position: 'relative', transformStyle: 'preserve-3d', transform: `rotateX(${rotX}deg) rotateY(${rotY}deg)` }}>
       {Array.from({ length: layers }, (_, i) => {

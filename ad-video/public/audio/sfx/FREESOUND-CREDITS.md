@@ -33,3 +33,10 @@ https://freesound.org/people/AudioPapkin/sounds/757896/
 CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
 Edits: None recorded; update if edited.
 ~~~
+
+~~~text
+fs-736850.mp3 — Stab reverb hit (minimal) by xkeril
+https://freesound.org/people/xkeril/sounds/736850/
+CC0-1.0: http://creativecommons.org/publicdomain/zero/1.0/
+Edits: None recorded; update if edited.
+~~~

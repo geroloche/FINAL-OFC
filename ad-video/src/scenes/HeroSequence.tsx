@@ -25,27 +25,32 @@ export const HeroSequence: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots
   const f5 = f4 - L4; // relative to scene 5
 
   // ── lights ──
-  const lightsOn = ramp(frame, 0, 7, EASE.snappy); // the drop
+  const lightsOn = mix(0.55, 1, ramp(frame, 0, 7, EASE.snappy)); // the drop: lit on the kick, no black frame
   const sweep = ramp(frame, 0, L3 + 10, EASE.smooth);
   const keyX = mix(0.22, 0.78, sweep);
   const lightX = mix(-0.9, 0.9, sweep);
   const offerLight = ramp(f5, 0, 26, EASE.out);
 
   // ── rotation ──
-  const rotFloat = mix(-30, 22, ramp(frame, 0, L3, EASE.luxe));
-  const spin = ramp(f4, -2, 26, EASE.smooth);
-  const drift = ramp(f5, 0, 104, EASE.out);
-  const rotY = rotFloat + (180 - 22) * spin + 6 * drift - 6 * ramp(f5, 0, 28, EASE.smooth);
+  const rotAt = (fr: number) => {
+    const g4 = fr - L3, g5 = g4 - L4;
+    return mix(-16, 12, ramp(fr, 0, L3, EASE.luxe)) + (180 - 12) * ramp(g4, -2, 26, EASE.smooth)
+      + 5 * ramp(g5, 0, 90, EASE.out) - 5 * ramp(g5, 0, 26, EASE.smooth);
+  };
+  const rotY = rotAt(frame);
+  // Directional motion blur while spinning (hides the edge-on swap of faces).
+  const spinBlur = Math.min(9, Math.abs(rotAt(frame) - rotAt(frame - 1)) * 0.55);
 
   // ── size & position (centre y) ──
   const rise = ramp(frame, 0, 34, EASE.settle);
   const bigger = ramp(f4, -2, 28, EASE.smooth);
-  const back = ramp(f5, -2, 20, EASE.smooth);
-  const H = mix(mix(840, 1470, bigger), 740, back);
-  const cy = mix(mix(mix(830, 690, rise), 955, bigger), 612, back) + 9 * Math.sin(frame / 22) * (1 - bigger);
+  const back = ramp(f5, 0, 22, EASE.smooth);
+  const H = mix(mix(840, 1440, bigger), 800, back);
+  const cy = mix(mix(mix(760, 690, rise), 985, bigger), 655, back) + 9 * Math.sin(frame / 22) * (1 - bigger);
   const W = H * c.visual.aspect;
   const rotX = mix(7, 0, bigger) + mix(0, 3, back);
-  const emerge = ramp(frame, 0, 12, EASE.out);
+  const emerge = ramp(frame, -1, 2, EASE.linear); // fully present on the kick
+  const exposure = mix(0.55, 1, ramp(frame, 0, 14, EASE.out));
 
   // ── screen contents (visible once the front faces the camera) ──
   const t = frame / 30;
@@ -55,10 +60,10 @@ export const HeroSequence: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots
         {f5 < 2 ? (
           <BlurWords
             text={c.copy.scene4}
-            start={L3 + 16}
-            out={L3 + L4 - 8}
+            start={L3 + 12}
+            out={L3 + L4 - 6}
             outDur={8}
-            gap={4}
+            gap={3}
             dur={20}
             dy={26}
             blur={12}
@@ -74,7 +79,7 @@ export const HeroSequence: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots
               transform: `translateY(${mix(10, 0, ramp(f5, 6, 24, EASE.out))}px)`,
             }}
           >
-            <StoreMark c={c} size={Math.max(32, Math.round(W * 0.09))} />
+            <StoreMark c={c} size={Math.max(40, Math.round(W * 0.1))} />
           </div>
         )}
       </AbsoluteFill>
@@ -115,7 +120,7 @@ export const HeroSequence: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots
         style={{
           position: 'absolute', left: WIDTH / 2 - W / 2, top: cy - H / 2, width: W, height: H,
           perspective: 2600, opacity: emerge,
-          filter: `brightness(${mix(0.2, 1, emerge).toFixed(3)}) drop-shadow(0 40px 60px rgba(0,0,0,0.8))`,
+          filter: `brightness(${exposure.toFixed(3)})${spinBlur > 0.3 ? ` blur(${spinBlur.toFixed(2)}px)` : ''} drop-shadow(0 40px 60px rgba(0,0,0,0.8))`,
         }}
       >
         {product}
@@ -126,7 +131,7 @@ export const HeroSequence: React.FC<{ c: AdConfig; shots: Shots }> = ({ c, shots
         style={{
           position: 'absolute', left: WIDTH / 2 - W / 2, top: cy + H / 2 + 6, width: W, height: H,
           perspective: 2600, transform: 'scaleY(-1)', transformOrigin: '50% 50%',
-          opacity: 0.2 * emerge * (1 - bigger * (1 - back)),
+          opacity: 0.2 * emerge * (1 - bigger),
           WebkitMaskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 26%)',
           maskImage: 'linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 26%)',
         }}

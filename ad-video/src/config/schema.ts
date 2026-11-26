@@ -121,6 +121,8 @@ export const adSchema = z.object({
     whooshLight: z.string(),
     subDrop: z.string(),
     hit: z.string(),
+    /** Short mid-band transient layered on the big hits (audible on phone speakers). */
+    stab: z.string(),
   }),
 
   /** Draws Instagram Reels safe-zone guides (never enable for final renders). */
